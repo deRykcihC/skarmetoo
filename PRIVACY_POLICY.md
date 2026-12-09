@@ -53,6 +53,12 @@ Depending on the features and models you use, Skarmetoo may share information wi
 
 Providers receive information needed to perform the relevant service. Their logging and retention practices may vary by service, model, and route.
 
+## Feedback and support
+
+When you submit feedback in the app, Skarmetoo sends your feedback category, message, app version, Android version, and any reply email you provide to its Vercel backend. Resend delivers the report to our support inbox. We use this information to review feedback, investigate issues, and reply if you provided an email address.
+
+We retain feedback in our support inbox as needed to investigate the issue and respond. To ask about a feedback report or request its deletion, use the privacy contact below.
+
 ## Local and account data retention
 
 Skarmetoo may store saved chats and thumbnails on your device. You can remove this data through Android’s app storage settings. Clearing local app data and deleting your Cloud account are separate actions.
