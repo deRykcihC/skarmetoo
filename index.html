@@ -14,41 +14,55 @@
 </head>
 <body>
 <main>
-<div class="markdown-heading"><h1 class="heading-element">Privacy Policy for Skarmetoo</h1><a id="user-content-privacy-policy-for-skarmetoo" class="anchor" aria-label="Permalink: Privacy Policy for Skarmetoo" href="#privacy-policy-for-skarmetoo"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Effective Date: March 11, 2026</p>
-<p>Deryk ("we," "us," or "our") built the Skarmetoo app as an Open Source app. This SERVICE is provided by Deryk at no cost and is intended for use as is.</p>
-<p>This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.</p>
-<div class="markdown-heading"><h2 class="heading-element">1. Information Collection and Use</h2><a id="user-content-1-information-collection-and-use" class="anchor" aria-label="Permalink: 1. Information Collection and Use" href="#1-information-collection-and-use"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Skarmetoo is designed with a privacy-first approach. The application executes all screenshot analysis and data processing locally on your device.</p>
+<h1>Privacy Policy for Skarmetoo</h1>
+<p><strong>Effective date</strong> December 9, 2026</p>
+<p>Skarmetoo is developed and operated by Deryk. This policy explains how Skarmetoo handles information when you use its on-device tools, Cloud Chat, cloud search and indexing, or the Shop. Feature availability may vary by app version.</p>
+<h2>On-device features</h2>
+<p>Skarmetoo requests access to the images you make available through Android so it can organize and analyze them. When you use on-device analysis, search, or image similarity, Skarmetoo processes those images on your device. The app may save analysis results, tags, notes, and search indexes in its local storage.</p>
+<h2>Cloud Chat, search, and indexing</h2>
+<p>When you use Cloud Chat, Skarmetoo sends your question and relevant conversation context to its backend to generate a response. If you attach images or ask Chat to review images found through local search, Skarmetoo may send selected images or thumbnails. If cloud image screening is active, a cloud decision service may receive candidate thumbnails and relevant context to help determine which images Chat should review.</p>
+<p>Before sending images or thumbnails for Cloud Chat review, Skarmetoo shows a confirmation card with previews. You can approve the transfer or approve it and skip further Cloud Chat image confirmations until midnight on your device.</p>
+<p>Cloud indexing sends selected images to an embedding provider to create or update a search index. Cloud search may send search queries to that provider. If you enable background cloud indexing, the app may automatically send eligible new images from your selected folders.</p>
+<p>When you enable web search in Chat, relevant queries may be sent to a search provider. If you use reverse image search, the selected image may also be sent to the search provider.</p>
+<h2>Cloud image uploads and retention</h2>
+<p>For Cloud Chat requests involving images, Skarmetoo may upload selected images or thumbnails to <strong>Vercel Blob</strong> or <strong>Supabase Storage</strong>, depending on which storage service is in use. The backend retrieves these files as needed to process your request.</p>
+<p>Skarmetoo attempts to delete uploaded images when a Chat request finishes or stops. If the phone loses its connection before it can send a cleanup request, the app can retry the deletion after reconnecting. A daily server cleanup also attempts to remove remaining tracked uploads after their upload links expire. Interrupted or failed cleanup can leave files in storage until a later cleanup run. If a later request needs an image again, Skarmetoo may locate and re-upload it as needed.</p>
+<p>If you delete a chat or remove an image from your phone, any copy already uploaded to cloud storage follows the cleanup process described above.</p>
+<p><strong>Do not upload images that contain information that can identify you or someone else</strong>, such as recognizable faces, names, addresses, identity documents, or payment details. Remove identifying information before uploading, or use on-device features for those images.</p>
+<h2>Batch cloud indexing</h2>
+<p>When you use batch cloud indexing, Skarmetoo sends selected images to <strong>DeepInfra</strong> in a batch input file. DeepInfra processes the file and generates search embeddings that Skarmetoo can retrieve later.</p>
+<p>Skarmetoo requests deletion of the uploaded image file when its backend detects that the batch has finished, failed, expired, or been canceled. The backend checks queued batches during daily cleanup, even if your device is offline. Skarmetoo also sets a <strong>48-hour expiry from upload</strong> on new batch input files as a fallback. Files uploaded before this change follow the expiry settings in effect when they were uploaded.</p>
+<p>Skarmetoo configures a separate <strong>seven-day expiry</strong> for batch results and error files so the app has time to retrieve the results. DeepInfra stores these batch files separately from the Cloud Chat uploads in Vercel Blob and Supabase Storage. <a href="https://deepinfra.com/terms">DeepInfra’s terms</a></p>
+<h2>Google sign-in, credits, and purchases</h2>
+<p>When you sign in with Google, Skarmetoo uses Firebase Authentication and receives account information such as your email address and account identifier. We use this information to link your account to its credit balance, service permissions, and usage records. These records may include request counts, model usage, provider costs, and credits used.</p>
+<p>When checkout is available, Google Play processes Shop payments. Skarmetoo uses information such as the product ID, purchase token, and purchase status to verify the transaction, link it to your signed-in account, and apply the corresponding credits.</p>
+<h2>Service providers</h2>
+<p>Depending on the features and models you use, Skarmetoo may share information with:</p>
 <ul>
-<li>
-<strong>Local Processing:</strong> We do not collect, store, or transmit your screenshots, analyzed text, tags, or notes to any external servers. All AI-driven analysis is performed on-device using local models.</li>
-<li>
-<strong>No Personal Data Collection:</strong> We do not collect personally identifiable information (such as names, email addresses, or phone numbers).</li>
+  <li><strong>Google and Firebase</strong> for sign-in, and <strong>Google Play</strong> for billing and purchase verification.</li>
+  <li><strong>Vercel</strong> for backend requests, <strong>Vercel Blob or Supabase Storage</strong> for image uploads, and <strong>Upstash Redis</strong> for temporary Cloud Chat request data, account balances, and usage records.</li>
+  <li><strong>OpenRouter and its routed model providers</strong>, <strong>NVIDIA</strong>, and <strong>DeepInfra</strong> for model requests or embeddings, where available.</li>
+  <li><strong>Search providers</strong>, including <strong>Keenable</strong> and <strong>Serper</strong>, and the image search service used for reverse image lookups.</li>
 </ul>
-<div class="markdown-heading"><h2 class="heading-element">2. Permissions</h2><a id="user-content-2-permissions" class="anchor" aria-label="Permalink: 2. Permissions" href="#2-permissions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>To provide its core functionality, Skarmetoo requires the following permissions:</p>
-<ul>
-<li>
-<strong>Storage/Media Access:</strong> Required to read screenshots from your device's gallery so they can be analyzed and organized within the app.</li>
-<li>
-<strong>Internet Access:</strong> Required uniquely for the initial download of the AI models (e.g., Gemma) and to facilitate external links (such as the donation link). No user data or images are transmitted over the internet during regular use.</li>
-</ul>
-<div class="markdown-heading"><h2 class="heading-element">3. Data Storage</h2><a id="user-content-3-data-storage" class="anchor" aria-label="Permalink: 3. Data Storage" href="#3-data-storage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>All data generated by the app, including summaries, tags, and custom notes, is stored in a local database within the application's private storage on your device. This data is deleted if you uninstall the application or manually clear the application storage in your system settings.</p>
-<div class="markdown-heading"><h2 class="heading-element">4. Third-Party Services</h2><a id="user-content-4-third-party-services" class="anchor" aria-label="Permalink: 4. Third-Party Services" href="#4-third-party-services"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>The app may include links to third-party services (e.g., Buy Me a Coffee). If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.</p>
-<div class="markdown-heading"><h2 class="heading-element">5. Security</h2><a id="user-content-5-security" class="anchor" aria-label="Permalink: 5. Security" href="#5-security"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>We value your trust in providing us your screenshots for analysis, and we strive to keep everything on-device to ensure maximum security. However, please remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.</p>
-<div class="markdown-heading"><h2 class="heading-element">6. Children’s Privacy</h2><a id="user-content-6-childrens-privacy" class="anchor" aria-label="Permalink: 6. Children’s Privacy" href="#6-childrens-privacy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13.</p>
-<div class="markdown-heading"><h2 class="heading-element">7. Changes to This Privacy Policy</h2><a id="user-content-7-changes-to-this-privacy-policy" class="anchor" aria-label="Permalink: 7. Changes to This Privacy Policy" href="#7-changes-to-this-privacy-policy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
-<div class="markdown-heading"><h2 class="heading-element">8. Contact Us</h2><a id="user-content-8-contact-us" class="anchor" aria-label="Permalink: 8. Contact Us" href="#8-contact-us"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at the GitHub repository or through the developer profile.</p>
-<p><a href="https://buymeacoffee.com/derykcihc" rel="nofollow"><img src="https://camo.githubusercontent.com/c28781810ec561314c0480f2a773391df0006ce9f6fc92c1e36dee408ab2869e/68747470733a2f2f63646e2e6275796d6561636f666665652e636f6d2f627574746f6e732f76322f64656661756c742d79656c6c6f772e706e67" alt="Buy Me A Coffee" data-canonical-src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" style="max-width: 100%;"></a></p>
-<p>If you appreciate the project and want to help keep the app evolving, you can donate via Buy Me a Coffee. Otherwise, it is always free on GitHub!</p>
-
+<p>Providers receive information needed to perform the relevant service. Their logging and retention practices may vary by service, model, and route.</p>
+<h2>Local and account data retention</h2>
+<p>Skarmetoo may store saved chats and thumbnails on your device. You can remove this data through Android’s app storage settings. Clearing local app data and deleting your Cloud account are separate actions.</p>
+<p>Temporary Cloud Chat request records in Upstash Redis expire <strong>one hour after they are last saved</strong>. Each time the backend saves an update to a request, the one-hour timer restarts. Local chat history, cloud image uploads, and account records follow the retention practices described in their respective sections.</p>
+<p>We retain your Cloud account and its associated credit, usage, and purchase grant records for account administration, billing, and support. We retain these records until we process a request to delete your account.</p>
+<h2>Account deletion</h2>
+<p>You can request permanent deletion of your Skarmetoo account in a web browser, including after you uninstall the app. Open the <a href="https://skarmetoo-agent.vercel.app/delete-account.html">Skarmetoo account deletion page</a> and sign in with the same Google account you used in Skarmetoo.</p>
+<p>You can also open the deletion page from the app. While signed in, go to <strong>Settings → Model preferences → Cloud</strong> and tap the account deletion icon next to <strong>Sign out</strong>.</p>
+<p>On the deletion page, review the account email and balances. Type <strong>DELETE</strong> and confirm to request permanent deletion. Confirmation ends your Cloud access and queues your request for scheduled cleanup.</p>
+<h3>Data in systems Skarmetoo manages</h3>
+<p>Cleanup removes your Skarmetoo sign-in record from Firebase Authentication, along with the credits, service permissions, usage records, and purchase grant records Skarmetoo holds in Upstash Redis. It also removes remaining Cloud Chat uploads tracked to your account in Vercel Blob or Supabase Storage.</p>
+<h3>Data held by service providers</h3>
+<p>AI, search, and indexing providers may retain copies of information they received to process your requests. Deleting data from Skarmetoo’s systems leaves copies held by those providers subject to their retention practices and any agreements we have with them. DeepInfra batch files follow the cleanup and expiry process described under <strong>Batch cloud indexing</strong>. You can contact us using the details below if you have questions about provider-held data related to a deletion request.</p>
+<p>Your personal Google account and Google Play order records are managed separately by Google. If you have an active subscription, cancel it in <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a>. You can clear saved chats and other local app data through Android’s app storage settings.</p>
+<h2>Security and children’s privacy</h2>
+<p>Skarmetoo uses HTTPS to encrypt data in transit between the app and its cloud backend. When you request account deletion through the website, we verify your Google sign-in through Firebase Authentication and use the verified account information to identify the Skarmetoo account to delete.</p>
+<p>Skarmetoo is intended for users aged 13 and older. If you believe a child under 13 has provided personal information through Skarmetoo, please contact us so we can review the report.</p>
+<h2>Changes and contact</h2>
+<p>We will post updates to this policy on this page and revise the effective date. If you have questions about how Skarmetoo handles your data or need help with a privacy request, contact Deryk at <strong>wjihong212@gmail.com</strong>.</p>
 </main>
 </body>
 </html>
